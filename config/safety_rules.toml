@@ -1,0 +1,37 @@
+[blocked_patterns]
+patterns = [
+    "rm\\s+-rf",
+    "rm\\s+-r\\s+/",
+    "mkfs\\.",
+    "dd\\s+if=",
+    ">:\\s*/",
+    "chmod\\s+777\\s+/",
+    "\\bshutdown\\b",
+    "\\breboot\\b",
+    "init\\s+0",
+    "userdel",
+    "passwd",
+    "visudo",
+    "fdisk",
+    "parted",
+    "wipefs",
+]
+
+[allowed_actions]
+restart_service = [
+    "nginx",
+    "postgresql",
+    "docker",
+    "sshd",
+    "NetworkManager",
+    "bluetooth",
+    "cups",
+    "dbus",
+]
+kill_process = true
+view_logs = true
+maintenance = ["clear_package_cache"]
+
+[approval]
+require_explicit_dialog = true
+log_all_attempts = true
